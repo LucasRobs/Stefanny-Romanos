@@ -165,7 +165,25 @@ export const prova = {
   numeroTexto: 'mulheres já viveram esses 28 dias',
   destaque: 'Aprendi que minhas fraquezas e minhas falhas fazem parte da nossa humanidade. Antes eu achava que isso não podia ser aceito por Deus.',
   destaqueAutor: 'Participante do desafio',
-  legenda: 'Prints enviados por participantes, publicados com autorização.',
+  depoimentos: [
+    {
+      texto: 'Comecei a entender o porquê de tanta dificuldade que eu tinha de me amar. Cresci ouvindo que eu não era capaz e levei isso pra vida inteira sem perceber. Hoje eu entendo de onde vinha a minha dificuldade de dizer não.',
+      autora: 'G.', papel: 'participante do desafio'
+    },
+    {
+      texto: 'Passei por mudanças muito difíceis e cheguei aqui sem entender nada, só confiando que Deus tinha algo melhor. Com esse processo eu aprendi a me amar. Hoje me sinto uma mulher realizada.',
+      autora: 'J.', papel: 'participante do desafio'
+    },
+    {
+      texto: 'Hoje eu estou feliz de verdade. A minha autoestima voltou e eu sou grata a Deus por ter colocado pessoas assim no meu caminho, bem na hora em que eu mais precisava.',
+      autora: 'M.', papel: 'participante do desafio'
+    },
+    {
+      texto: 'Agradeço a Deus pela vida da Stefanny. Foi canal de bênção pra tudo o que vem mudando na minha vida, e são ensinamentos que eu vou levar pra sempre.',
+      autora: 'K.', papel: 'participante do desafio'
+    }
+  ],
+  legenda: 'Relatos enviados por participantes, publicados com autorização e com a identificação preservada.',
   presencial: {
     titulo: 'O que elas dizem depois de viver isso de perto.',
     texto: 'Encontros, palestras e grupos terapêuticos que a Stefanny conduz presencialmente. As mesmas mãos, a mesma escuta, a mesma jornada.'

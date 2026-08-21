@@ -10,7 +10,7 @@ import { oferta, LINKS } from '../content.js';
         <span class="olho">{{ oferta.olho }}</span>
         <h2 class="t-sec">{{ oferta.titulo }}</h2>
         <figure class="ofe__img">
-          <img src="/img/produto-romanos-12-2.webp" alt="Desafio Romanos 12:2" loading="lazy" width="900" height="700" />
+          <img src="/img/produto-romanos-12-2.webp" alt="Desafio Romanos 12:2" loading="lazy" width="724" height="543" />
         </figure>
       </div>
 

@@ -7,7 +7,7 @@ import { autoridade } from '../content.js';
     <div class="wrap aut__in">
       <div class="aut__foto rev">
         <div class="aut__moldura">
-          <img src="/img/stefanny-about.webp" alt="Stefanny Martinez, psicóloga cristã" loading="lazy" width="720" height="900" />
+          <img src="/img/stefanny-about.webp" alt="Stefanny Martinez, psicóloga cristã" loading="lazy" width="400" height="600" />
         </div>
         <div class="aut__cred">
           <div v-for="c in autoridade.credenciais" :key="c.n">
@@ -37,7 +37,7 @@ import { autoridade } from '../content.js';
   content:''; position:absolute; inset:0;
   background:linear-gradient(180deg,transparent 55%,rgba(23,17,31,.42));
 }
-.aut__moldura img{ width:100%; aspect-ratio:4/5; object-fit:cover; transition:transform 1s var(--ease); }
+.aut__moldura img{ width:100%; aspect-ratio:2/3; object-fit:cover; transition:transform 1s var(--ease); }
 .aut__moldura:hover img{ transform:scale(1.03); }
 .aut__cred{ margin-top:18px; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
 .aut__cred div{

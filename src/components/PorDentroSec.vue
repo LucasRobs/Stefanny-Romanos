@@ -15,7 +15,7 @@ const alts = ['Plataforma do desafio no celular', 'Stefanny gravando as aulas', 
       <div class="grade">
         <article v-for="(b, i) in porDentro.blocos" :key="b.t" class="bloco rev" :style="{ transitionDelay: i * 100 + 'ms' }">
           <figure class="bloco__img">
-            <img :src="fotos[i]" :alt="alts[i]" loading="lazy" width="640" height="800" />
+            <img :src="fotos[i]" :alt="alts[i]" loading="lazy" width="400" height="600" />
           </figure>
           <span class="bloco__tag">{{ b.t }}</span>
           <h3>{{ b.h }}</h3>
@@ -37,7 +37,7 @@ const alts = ['Plataforma do desafio no celular', 'Stefanny gravando as aulas', 
   background:var(--linho); border:1px solid var(--linha);
   box-shadow:var(--sombra-md);
 }
-.bloco__img img{ width:100%; aspect-ratio:4/5; object-fit:cover; transition:transform .9s var(--ease); }
+.bloco__img img{ width:100%; aspect-ratio:2/3; object-fit:cover; transition:transform .9s var(--ease); }
 .bloco:hover .bloco__img img{ transform:scale(1.04); }
 .bloco__tag{ font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--ambar-esc); font-weight:600; }
 .bloco h3{ font-size:20px; text-wrap:balance; }

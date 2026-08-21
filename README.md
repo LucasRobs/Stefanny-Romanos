@@ -26,14 +26,26 @@ Ficam em `public/img/` e são referenciadas por caminho absoluto (`/img/arquivo.
 
 | Arquivo | Onde aparece | Proporção sugerida |
 | --- | --- | --- |
-| `stefanny-about.webp` | seção Quem conduz | 4:5 vertical |
-| `livro-vandira.webp` | bônus do livro físico | 1:1 |
-| `plataforma-screenshot.webp` | Por dentro, primeiro card | 4:5 vertical |
-| `stefanny-gravacao.webp` | Por dentro, segundo card | 4:5 vertical |
-| `material-pdf.webp` | Por dentro, terceiro card | 4:5 vertical |
-| `vandira.webp` | bônus da missionária | 4:5 vertical |
-| `depoimento-01/02/03/08/09.webp` | prints de prova social | livre, altura variável |
-| `produto-romanos-12-2.webp` | caixa de oferta | ~4:3 |
+| `stefanny-about.webp` | seção Quem conduz | 2:3 vertical |
+| `livro-vandira.webp` | bônus do livro físico | 2:3 vertical |
+| `plataforma-screenshot.webp` | Por dentro, primeiro card | 2:3 vertical |
+| `stefanny-gravacao.webp` | Por dentro, segundo card | 2:3 vertical |
+| `material-pdf.webp` | Por dentro, terceiro card | 2:3 vertical |
+| `vandira.webp` | bônus da missionária | 2:3 vertical |
+| `produto-romanos-12-2.webp` | caixa de oferta | 4:3 |
+
+São sete imagens e nenhuma outra. A prova social é **texto**, não print: veja a nota abaixo.
+
+## Prova social
+
+Os relatos ficam em `prova.depoimentos`, dentro de `src/content.js`, como texto editado e
+com a identificação preservada (só a inicial de quem escreveu).
+
+Print de conversa de WhatsApp não entra como imagem na página. Os prints originais trazem
+nome completo de participantes, foto de grupo com pessoas identificáveis e relato de conteúdo
+clínico. Além do risco de expor dado de terceiro, o Código de Ética Profissional do Psicólogo
+restringe o uso de depoimento de cliente em divulgação. Quem cuida da conformidade da
+Stefanny precisa validar antes de qualquer publicação de relato, mesmo em texto.
 
 ## Identidade visual
 

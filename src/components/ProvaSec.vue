@@ -1,9 +1,5 @@
 <script setup>
 import { prova } from '../content.js';
-const prints = [
-  '/img/depoimento-01.webp','/img/depoimento-02.webp','/img/depoimento-03.webp',
-  '/img/depoimento-08.webp','/img/depoimento-09.webp'
-];
 </script>
 
 <template>
@@ -24,11 +20,13 @@ const prints = [
         <figcaption>{{ prova.destaqueAutor }}</figcaption>
       </figure>
 
-      <div class="prints">
-        <figure v-for="(p, i) in prints" :key="p" class="print rev" :style="{ transitionDelay: (i % 3) * 80 + 'ms' }">
-          <img :src="p" :alt="'Depoimento de participante ' + (i + 1)" loading="lazy" width="600" height="800" />
-        </figure>
-      </div>
+      <ul class="relatos">
+        <li v-for="(d, i) in prova.depoimentos" :key="i" class="card relato rev" :style="{ transitionDelay: (i % 2) * 90 + 'ms' }">
+          <span class="relato__aspas" aria-hidden="true">&ldquo;</span>
+          <p class="relato__texto">{{ d.texto }}</p>
+          <p class="relato__autor">{{ d.autora }}<span>{{ d.papel }}</span></p>
+        </li>
+      </ul>
       <p class="legenda centro rev">{{ prova.legenda }}</p>
 
       <div class="presencial card rev">
@@ -61,18 +59,29 @@ const prints = [
   font-size:clamp(18px,2.2vw,23px); line-height:1.44; color:var(--tx-forte); text-wrap:balance;
 }
 .destaque figcaption{ margin-top:14px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ambar-esc); }
-.prints{ margin-top:clamp(30px,3.6vw,44px); display:grid; gap:16px; grid-template-columns:repeat(5,1fr); align-items:start; }
-.print{
-  margin:0; border-radius:var(--r-md); overflow:hidden;
-  border:1px solid var(--linha); background:#fff; box-shadow:var(--sombra-sm);
-  transition:transform .4s var(--ease), box-shadow .4s var(--ease);
+
+.relatos{
+  list-style:none; margin:clamp(30px,3.6vw,44px) 0 0; padding:0;
+  display:grid; gap:var(--gap); grid-template-columns:repeat(2,1fr);
 }
-.print:hover{ transform:translateY(-4px); box-shadow:var(--sombra-md); }
-.print img{ width:100%; height:auto; }
-.legenda{ margin-top:16px; font-size:12.6px; color:var(--tx-suave); }
+.relato{ position:relative; padding-top:38px; }
+.relato__aspas{
+  position:absolute; top:6px; left:clamp(22px,2.6vw,32px);
+  font-family:'Fraunces',serif; font-size:56px; line-height:1; color:rgba(217,164,65,.34);
+}
+.relato__texto{ font-size:16px; line-height:1.68; color:var(--tx-corpo); }
+.relato__autor{
+  margin-top:16px; padding-top:14px; border-top:1px solid var(--linha);
+  font-family:'Fraunces',serif; font-size:16px; color:var(--tx-forte);
+  display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+}
+.relato__autor span{
+  font-family:'Inter',sans-serif; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ambar-esc);
+}
+.legenda{ margin-top:18px; font-size:12.6px; color:var(--tx-suave); }
 .presencial{ margin-top:clamp(34px,4vw,52px); text-align:center; background:var(--linho); }
 .presencial h3{ font-size:22px; text-wrap:balance; }
 .presencial p{ margin-top:10px; font-size:15.6px; color:var(--tx-suave); max-width:56ch; margin-inline:auto; }
-@media (max-width:900px){ .prints{ grid-template-columns:repeat(3,1fr); } }
-@media (max-width:560px){ .prints{ grid-template-columns:repeat(2,1fr); gap:12px; } }
+@media (max-width:760px){ .relatos{ grid-template-columns:1fr; } }
 </style>

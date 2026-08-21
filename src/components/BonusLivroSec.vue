@@ -24,7 +24,7 @@ import { bonusLivro } from '../content.js';
       </div>
 
       <figure class="liv__img rev">
-        <img src="/img/livro-vandira.webp" alt="Livro Maturidade e Propósito em Cristo" loading="lazy" width="800" height="800" />
+        <img src="/img/livro-vandira.webp" alt="Livro Maturidade e Propósito em Cristo" loading="lazy" width="400" height="600" />
       </figure>
     </div>
   </section>
@@ -56,7 +56,7 @@ import { bonusLivro } from '../content.js';
   background:linear-gradient(140deg,var(--ambar-claro),var(--ambar-esc));
 }
 .liv__nota{ font-size:13.4px; color:var(--tx-claro-2); opacity:.78; }
-.liv__img{ margin:0; }
+.liv__img{ margin:0; max-width:390px; justify-self:center; width:100%; }
 .liv__img img{
   width:100%; border-radius:var(--r-xl);
   box-shadow:0 30px 70px rgba(0,0,0,.45);
@@ -66,6 +66,6 @@ import { bonusLivro } from '../content.js';
 @media (max-width:900px){
   .liv__in{ grid-template-columns:1fr; }
   .liv__texto .t-sec{ max-width:100%; }
-  .liv__img{ order:-1; max-width:480px; margin-inline:auto; }
+  .liv__img{ order:-1; margin-inline:auto; }
 }
 </style>

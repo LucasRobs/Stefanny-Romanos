@@ -6,7 +6,7 @@ import { vandira } from '../content.js';
   <section class="sec sec--linho van">
     <div class="wrap van__in">
       <figure class="van__foto rev">
-        <img src="/img/vandira.webp" alt="Missionária Vandira Cardoso" loading="lazy" width="720" height="900" />
+        <img src="/img/vandira.webp" alt="Missionária Vandira Cardoso" loading="lazy" width="400" height="600" />
       </figure>
 
       <div class="van__texto rev">
@@ -25,7 +25,7 @@ import { vandira } from '../content.js';
 <style scoped>
 .van__in{ display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(30px,5vw,72px); align-items:center; }
 .van__foto{ margin:0; border-radius:var(--r-xl); overflow:hidden; box-shadow:var(--sombra-lg); }
-.van__foto img{ width:100%; aspect-ratio:4/5; object-fit:cover; transition:transform 1s var(--ease); }
+.van__foto img{ width:100%; aspect-ratio:2/3; object-fit:cover; transition:transform 1s var(--ease); }
 .van__foto:hover img{ transform:scale(1.03); }
 .van__texto{ display:flex; flex-direction:column; gap:15px; }
 .van__texto .t-sec{ max-width:19ch; text-wrap:balance; }
