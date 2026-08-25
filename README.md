@@ -85,3 +85,4 @@ vercel --prod   # publica em produção
 ```
 
 Nenhuma variável de ambiente é necessária.
+# Stefanny-Romanos
