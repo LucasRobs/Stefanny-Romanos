@@ -1,6 +1,6 @@
 <script setup>
 import { useReveal } from './composables/useReveal.js';
-import NavBar from './components/NavBar.vue';
+import BarraCta from './components/BarraCta.vue';
 import HeroSec from './components/HeroSec.vue';
 import DorSec from './components/DorSec.vue';
 import MecanismoSec from './components/MecanismoSec.vue';
@@ -8,7 +8,8 @@ import AutoridadeSec from './components/AutoridadeSec.vue';
 import SolucaoSec from './components/SolucaoSec.vue';
 import PublicoSec from './components/PublicoSec.vue';
 import EntregaveisSec from './components/EntregaveisSec.vue';
-import BonusLivroSec from './components/BonusLivroSec.vue';
+import ComunidadeSec from './components/ComunidadeSec.vue';
+import MeetSec from './components/MeetSec.vue';
 import PorDentroSec from './components/PorDentroSec.vue';
 import VandiraSec from './components/VandiraSec.vue';
 import ProvaSec from './components/ProvaSec.vue';
@@ -22,7 +23,6 @@ useReveal();
 </script>
 
 <template>
-  <NavBar />
   <main>
     <HeroSec />
     <DorSec />
@@ -31,7 +31,8 @@ useReveal();
     <SolucaoSec />
     <PublicoSec />
     <EntregaveisSec />
-    <BonusLivroSec />
+    <ComunidadeSec />
+    <MeetSec />
     <PorDentroSec />
     <VandiraSec />
     <ProvaSec />
@@ -41,4 +42,5 @@ useReveal();
     <FechamentoSec />
   </main>
   <RodapeSec />
+  <BarraCta />
 </template>

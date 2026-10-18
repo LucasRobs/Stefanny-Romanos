@@ -16,12 +16,14 @@ export const nav = {
 
 export const hero = {
   apoio: 'Paulo não disse "ore mais".',
-  headline: 'Você ora, lê a Palavra e tem fé.<br>E ainda chora sem saber explicar.',
+  headline: 'Você ora, lê a Palavra e tem fé.',
+  /* Essa linha é escrita na tela, letra por letra, com um risco dourado desenhado embaixo. */
+  headlineEscrita: 'E ainda chora sem saber explicar.',
   destaque: 'Você não precisa de mais fé. Precisa renovar a mente.',
-  sub: 'Paulo não disse "ore mais". Ele disse renove. São 28 dias conduzidos por Stefanny Martinez, psicóloga cristã há mais de dez anos, ao lado da missionária Vandira Cardoso. Na sua casa, no seu horário, um passo por dia.',
+  sub: 'Paulo não disse "ore mais". Ele disse renove. São 28 dias conduzidos por Stefanny Martinez, psicóloga cristã há mais de dez anos, com encontros ao vivo de acompanhamento e uma comunidade de mulheres caminhando ao seu lado.',
   cta: 'Quero renovar a minha mente',
   ctaApoio: 'Acesso imediato por e-mail. Garantia de 7 dias.',
-  selos: ['+500 mulheres já fizeram', '28 dias, um passo por dia', 'Livro físico de presente']
+  selos: ['+500 mulheres já fizeram', '28 dias, um passo por dia', 'Comunidade e encontros ao vivo']
 };
 
 export const dor = {
@@ -34,7 +36,7 @@ export const dor = {
     { n: '03', t: 'Você responde "tô bem"', d: 'No culto, no grupo, em casa. O sorriso já virou reflexo, e por dentro está se despedaçando.' },
     { n: '04', t: 'A culpa vira sua companheira', d: '"Será falta de fé? Tem algo errado comigo?" A pergunta volta toda vez que você tenta descansar.' },
     { n: '05', t: 'Você carrega tudo calada', d: 'Aprendeu que mulher de fé não pode se abalar, então engole. E o peso só aumenta.' },
-    { n: '06', t: 'Você já tentou de tudo', d: 'Oração, jejum, conselho, livro, vigília. Nada chega no lugar exato onde dói.' }
+    { n: '06', t: 'Você já tentou de tudo', d: 'Oração, jejum, conselho, devocional, vigília. Nada chega no lugar exato onde dói.' }
   ]
 };
 
@@ -46,7 +48,7 @@ export const mecanismo = {
   paragrafos: [
     'Renovar não é sentir mais. É um processo. E todo processo precisa de método, de ordem e de ferramenta.',
     'A oração sustenta você. Só que existem padrões de pensamento que se repetem há anos, aprendidos antes mesmo de você conhecer a Cristo. Eles não somem por decisão. Eles se desfazem com trabalho diário e direção.',
-    'Não falta fé em você. Falta a ferramenta que ninguém te entregou.'
+    'Não falta fé em você. Falta a ferramenta que ninguém te entregou, e alguém do lado enquanto você aprende a usar.'
   ],
   contraste: [
     { de: 'Esperar passar', para: 'Trabalhar o pensamento todo dia' },
@@ -58,11 +60,11 @@ export const mecanismo = {
 export const solucao = {
   olho: 'O Desafio',
   titulo: 'Vinte e oito dias para renovar a forma como você pensa, sente e fala consigo mesma.',
-  texto: 'O Desafio Romanos 12:2 é uma jornada de 28 dias de cuidado emocional e fé para mulheres cristãs. A cada dia você recebe um material com uma reflexão e um exercício prático, na medida certa para caber na sua rotina. Nada de teoria solta: você lê, responde, aplica e no dia seguinte dá o próximo passo.',
+  texto: 'O Desafio Romanos 12:2 é uma jornada de 28 dias de cuidado emocional e fé para mulheres cristãs. A cada dia você recebe um material com uma reflexão e um exercício prático, na medida certa para caber na sua rotina. Nada de teoria solta: você lê, responde, aplica e no dia seguinte dá o próximo passo, com a comunidade e os encontros ao vivo te sustentando no caminho.',
   pilares: [
     { t: 'Um passo por dia', d: 'Nada de maratona. Dez a quinze minutos por dia bastam para o processo acontecer.' },
     { t: 'Psicologia e Palavra', d: 'Ferramenta clínica de verdade, ancorada no texto bíblico, sem forçar nenhum dos dois lados.' },
-    { t: 'Só você e Deus', d: 'Sem grupo, sem exposição, sem precisar contar a ninguém o que está vivendo.' },
+    { t: 'Você não caminha sozinha', d: 'Uma comunidade de mulheres no mesmo processo e encontros ao vivo com a Stefanny ao longo da jornada.' },
     { t: 'Sem prazo', d: 'O acesso é vitalício. Você faz, refaz e volta quando precisar.' }
   ]
 };
@@ -75,7 +77,7 @@ export const publico = {
     'Você acorda cansada antes do dia começar e finge que está tudo bem até a noite chegar.',
     'Você chora sozinha sem saber explicar o motivo e tem vergonha de sentir o que sente.',
     'Você vive para os outros, se cobra demais e não lembra mais do que você queria.',
-    'Você já tentou oração, jejum, conselho e livro, e nada chegou onde realmente dói.',
+    'Você já tentou oração, jejum, conselho e devocional, e nada chegou onde realmente dói.',
     'Você quer cuidar do seu coração sem deixar de ser quem você é em Cristo.'
   ],
   naoE: {
@@ -89,30 +91,52 @@ export const publico = {
 };
 
 export const entregaveis = {
-  olho: 'O que você recebe',
+  olho: 'O que está incluído',
   titulo: 'Tudo o que essa jornada exige, na sua mão desde o primeiro dia.',
   itens: [
-    { n: '01', t: 'Plataforma completa', d: 'Conteúdo organizado dia a dia, no celular ou no computador. O acesso chega no seu e-mail logo após a confirmação.', tag: 'Acesso imediato' },
-    { n: '02', t: '28 materiais em PDF', d: 'Um material para cada dia, com reflexão, exercício prático e versículo. Feitos para serem respondidos, não só lidos.', tag: 'Um por dia' },
-    { n: '03', t: '10 aulas em vídeo', d: 'Stefanny conduz cada tema com profundidade real e linguagem simples. Assista quantas vezes quiser.', tag: 'Gravadas' },
-    { n: '04', t: '5 aulas com a missionária Vandira', d: 'Ensino bíblico sobre mente renovada e fé inabalável, complementando tudo o que você vive no desafio.', tag: 'Bônus' }
+    { n: '01', t: 'O passo a passo diário para renovar a mente', d: 'Um caminho em ordem, do primeiro ao vigésimo oitavo dia. Você abre, sabe exatamente o que fazer hoje e dá o passo.', tag: 'Todo dia' },
+    { n: '02', t: 'Jornada de 28 dias com materiais diários em PDF', d: 'Um material para cada dia, com reflexão, exercício prático e versículo. Feitos para serem respondidos, não só lidos.', tag: 'Um por dia' },
+    { n: '03', t: 'Comunidade Mulheres em Renovação', d: 'Um grupo fechado no WhatsApp, só de mulheres vivendo os mesmos 28 dias que você. Ninguém de fora, ninguém julgando.', tag: 'No WhatsApp' },
+    { n: '04', t: 'Encontros ao vivo de acompanhamento', d: 'A Stefanny entra ao vivo ao longo da jornada para responder dúvidas, orientar e sustentar você no processo.', tag: 'Ao vivo' },
+    { n: '05', t: '10 aulas exclusivas em vídeo', d: 'Stefanny conduz cada tema com profundidade real e linguagem simples. Assista quantas vezes quiser, no seu tempo.', tag: 'Gravadas' },
+    { n: '06', t: 'Aulas bônus com a Missionária Vandira Cardoso', d: 'Ensino bíblico sobre mente renovada e fé inabalável, complementando tudo o que você vive no desafio.', tag: 'Bônus' }
   ]
 };
 
-export const bonusLivro = {
-  olho: 'Bônus de quem entra agora',
-  titulo: 'Um livro físico, com o seu nome, entregue na sua casa.',
-  texto: 'Ele não está incluso no valor do desafio. É um presente de quem entra agora, enviado sem custo nenhum de frete. Porque quando você segura alguma coisa nas mãos, alguma coisa muda por dentro também.',
-  nome: 'Maturidade e Propósito em Cristo',
-  subnome: 'Abraçando a nova estação da vida',
-  descricao: 'A partir da jornada de Jacó, você entende por que os processos difíceis não são punição. São formação.',
+export const comunidade = {
+  olho: 'Você não caminha sozinha',
+  frase1: 'Você não precisa de mais fé.',
+  frase2: 'Precisa renovar a mente.',
+  nome: 'Comunidade Mulheres em Renovação',
+  texto: 'Renovar a mente é trabalho de todo dia, e todo dia pesa menos quando alguém caminha junto. Ao entrar no desafio você recebe o link da Comunidade Mulheres em Renovação, um grupo fechado no WhatsApp só de mulheres vivendo os mesmos 28 dias que você.',
   bullets: [
-    'Como reconhecer a fase que você está vivendo hoje',
-    'Por que certos processos são necessários para o seu crescimento',
-    'Como lidar com ansiedade e insegurança sem perder a fé',
-    'Como transformar a sua história em propósito'
+    { t: 'Um grupo só de participantes', d: 'Ninguém de fora, ninguém julgando. Mulheres de fé passando exatamente pelo que você está passando.' },
+    { t: 'Encontros ao vivo de acompanhamento', d: 'A Stefanny entra ao vivo ao longo da jornada para responder, orientar e sustentar você no processo.' },
+    { t: 'Do jeito que for confortável', d: 'Você participa escrevendo, perguntando ou só acompanhando. Nada aqui exige exposição.' }
   ],
-  nota: 'Enviado gratuitamente para o endereço que você informar após a compra.'
+  nota: 'O link de entrada chega junto com o seu acesso, logo após a confirmação do pagamento.'
+};
+
+export const meet = {
+  olho: 'Aulas coletivas ao vivo',
+  titulo: 'Toda semana, um encontro ao vivo com a Stefanny e as outras mulheres.',
+  texto: 'Não é aula gravada assistida sozinha. É encontro no Google Meet, com câmera de quem quiser abrir e espaço de fala para quem precisar falar. Você entra pelo link, senta, escuta e é escutada. É o lugar onde o exercício do dia vira conversa, e onde a dor que você achava que era só sua aparece na boca de outra mulher.',
+  bullets: [
+    { t: 'Encontro ao vivo toda semana', d: 'Data e link avisados na comunidade. Se não puder ir, a gravação fica na plataforma.' },
+    { t: 'Sala aberta para perguntas', d: 'Você traz a dúvida do exercício e a Stefanny responde ali, na hora, olhando para o seu caso.' },
+    { t: 'Câmera e microfone são opcionais', d: 'Dá para participar só ouvindo, ou escrevendo no chat. Ninguém é chamada sem querer.' }
+  ],
+  /* Prints das reuniões no Meet.
+     Salve os arquivos em public/img/ e preencha o src, ex.: '/img/meet-1.webp'.
+     Enquanto o src estiver vazio, aparece uma moldura tracejada no lugar. */
+  fotos: [
+    { src: '', alt: 'Reunião ao vivo no Meet com as participantes do desafio' },
+    { src: '', alt: 'Tela do Meet durante uma aula coletiva' },
+    { src: '', alt: 'Grupo reunido em um encontro ao vivo' },
+    { src: '', alt: 'Stefanny conduzindo o encontro no Meet' }
+  ],
+  legenda: 'Encontros reais das turmas anteriores.',
+  nota: 'O link de cada encontro chega na Comunidade Mulheres em Renovação.'
 };
 
 export const porDentro = {
@@ -123,12 +147,12 @@ export const porDentro = {
     { t: 'As aulas', h: 'Uma conversa, não uma palestra.', d: 'Profundidade real com linguagem acessível, gravadas para você assistir no seu tempo.' },
     { t: 'Os materiais', h: '28 materiais, um para cada dia.', d: 'Reflexão, exercício e versículo. O trabalho acontece na página, com a sua letra.' }
   ],
-  rodape: 'Tudo liberado logo após a confirmação do pagamento.'
+  rodape: 'Tudo liberado logo após a confirmação do pagamento, junto com o link da comunidade.'
 };
 
 export const vandira = {
   olho: 'Bônus especial',
-  titulo: '5 aulas com a missionária Vandira Cardoso',
+  titulo: 'Aulas bônus com a Missionária Vandira Cardoso',
   texto: 'Mentora de mulheres, conferencista e expositora do Evangelho. A missionária Vandira fala com autoridade sobre fé, propósito e relacionamentos, e traz o ensino bíblico que sustenta tudo o que você vai viver nos 28 dias.',
   aulas: [
     'I de Rompendo com os padrões do mundo',
@@ -137,7 +161,7 @@ export const vandira = {
     'IV de Vencendo a ansiedade pela renovação da mente',
     'V de Passos para renovar a sua mente'
   ],
-  nota: 'Aulas gravadas, liberadas na plataforma junto com o desafio.'
+  nota: 'Aulas liberadas na plataforma junto com o desafio.'
 };
 
 export const autoridade = {
@@ -192,14 +216,25 @@ export const prova = {
 
 export const oferta = {
   olho: 'Comece hoje',
-  titulo: 'Acesso completo ao desafio e o livro físico na sua casa.',
+  titulo: 'Acesso completo ao desafio, à comunidade e aos encontros ao vivo.',
   inclui: [
-    '28 dias de jornada guiada, com material diário em PDF',
-    '10 aulas em vídeo com a psicóloga Stefanny Martinez',
-    '5 aulas bônus com a missionária Vandira Cardoso',
-    'Livro físico enviado gratuitamente para a sua casa',
+    'O passo a passo diário para renovar a mente',
+    'Jornada de 28 dias com materiais diários em PDF',
+    'Comunidade Mulheres em Renovação',
+    'Encontros ao vivo de acompanhamento',
+    '10 aulas exclusivas em vídeo',
+    'Aulas bônus com a Missionária Vandira Cardoso',
     'Acesso vitalício, sem prazo e sem pressa'
   ],
+  /* Espaços para as fotos das mentorias.
+     Coloque os arquivos em public/img/ e preencha o src, ex.: '/img/mentoria-1.webp'.
+     Enquanto o src estiver vazio, aparece uma moldura tracejada no lugar. */
+  fotos: [
+    { src: '', alt: 'Encontro de mentoria conduzido pela Stefanny' },
+    { src: '', alt: 'Mulheres reunidas em um encontro do desafio' },
+    { src: '', alt: 'Grupo terapêutico conduzido pela Stefanny' }
+  ],
+  fotosLegenda: 'Mentorias e encontros conduzidos pela Stefanny.',
   de: 'De R$ 297,00',
   parcelas: '12x R$ 16,58',
   avista: 'ou R$ 147,00 à vista',
@@ -219,10 +254,11 @@ export const faq = {
   olho: 'Dúvidas',
   titulo: 'O que talvez você ainda esteja se perguntando.',
   itens: [
-    { q: 'Como vou acessar o conteúdo?', a: 'Depois da confirmação do pagamento você recebe um e-mail com os dados de acesso à plataforma. Tudo já está lá dentro: as videoaulas e os 28 materiais em PDF. Você acessa no seu tempo, sem depender de horário.' },
-    { q: 'Tem encontro ao vivo?', a: 'Não. Todo o conteúdo é gravado. Você assiste quando fizer sentido para a sua rotina, quantas vezes precisar, sem marcar nada com ninguém.' },
+    { q: 'Como vou acessar o conteúdo?', a: 'Depois da confirmação do pagamento você recebe um e-mail com os dados de acesso à plataforma e o link da comunidade. As aulas e os 28 materiais em PDF já estão lá dentro, liberados desde o primeiro dia.' },
+    { q: 'Como funciona a Comunidade Mulheres em Renovação?', a: 'É um grupo fechado no WhatsApp, só para quem está fazendo o desafio. É lá que as mulheres compartilham o processo, tiram dúvidas e recebem os avisos dos encontros ao vivo.' },
+    { q: 'Como funcionam os encontros ao vivo?', a: 'Ao longo da jornada a Stefanny faz encontros ao vivo de acompanhamento, para responder dúvidas e sustentar você no processo. As datas e os horários são avisados na comunidade.' },
+    { q: 'Preciso me expor no grupo?', a: 'Não. Você participa do jeito que for confortável e pode só acompanhar as conversas se preferir. O que você vive nos exercícios continua sendo seu.' },
     { q: 'E se eu não tiver tempo?', a: 'Cada dia foi desenhado para caber em dez a quinze minutos. E se você perder um dia, nada se fecha: o acesso é vitalício e você retoma de onde parou.' },
-    { q: 'Como recebo o livro físico?', a: 'Depois da compra você informa o endereço de entrega. O livro é enviado para a sua casa sem nenhum custo adicional, frete incluído.' },
     { q: 'Nunca fiz terapia. Isso é para mim?', a: 'Sim. O desafio não exige experiência nenhuma. A linguagem é simples e cada exercício explica o que fazer, passo a passo.' },
     { q: 'Sou nova na fé. Consigo acompanhar?', a: 'Consegue. Os versículos são explicados no contexto e nada pressupõe anos de igreja. O que se pede é vontade de olhar para dentro.' },
     { q: 'O desafio substitui terapia?', a: 'Não substitui. É uma jornada de autocuidado e fé, e pode caminhar junto com o seu processo terapêutico. Se você está em acompanhamento, continue.' },
@@ -240,23 +276,23 @@ export const fechamento = {
     'Você só precisa dar o primeiro passo.'
   ],
   assinatura: 'Por você. Por Deus. Pela mulher que você está se tornando.',
-  resumoTitulo: 'O que você recebe hoje',
+  resumoTitulo: 'O que está incluído',
   resumo: [
-    'Acesso completo à plataforma online',
-    'As 10 aulas em vídeo com a psicóloga Stefanny',
-    'Os 28 materiais em PDF, um para cada dia',
-    'As 5 aulas bônus com a missionária Vandira',
-    'O livro físico enviado para a sua casa',
-    'Acesso vitalício, sem prazo e sem pressa'
+    'O passo a passo diário para renovar a mente',
+    'Jornada de 28 dias com materiais diários em PDF',
+    'Comunidade Mulheres em Renovação',
+    'Encontros ao vivo de acompanhamento',
+    '10 aulas exclusivas em vídeo',
+    'Aulas bônus com a Missionária Vandira Cardoso'
   ],
   cta: 'Sim, eu quero começar hoje',
-  rodape: 'Acesso imediato. Livro enviado grátis. Garantia de 7 dias.'
+  rodape: 'Acesso imediato. Comunidade e encontros ao vivo inclusos. Garantia de 7 dias.'
 };
 
 export const rodape = {
   marca: 'Desafio Romanos 12:2',
   autor: 'Stefanny Martinez, psicóloga e cristã. CRP ativo.',
-  nota: 'Conteúdo 100% gravado e assíncrono, disponível em plataforma online.',
+  nota: 'Jornada em plataforma online, com comunidade no WhatsApp e encontros ao vivo de acompanhamento.',
   links: ['Política de Privacidade', 'Termos de Uso', 'Contato'],
   copy: '© 2026 Desafio Romanos 12:2. Todos os direitos reservados.',
   aviso: 'Este material é de autocuidado emocional e fé e não substitui acompanhamento psicológico ou médico individual.'

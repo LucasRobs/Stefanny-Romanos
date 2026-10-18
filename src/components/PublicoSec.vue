@@ -44,7 +44,7 @@ import { publico } from '../content.js';
   background:linear-gradient(140deg,var(--ambar),var(--ambar-esc));
   box-shadow:0 2px 7px rgba(184,134,43,.3);
 }
-.pub__nao{ background:var(--linho); position:sticky; top:96px; }
+.pub__nao{ background:var(--linho); position:sticky; top:32px; }
 .pub__nao h3{ font-size:20px; }
 .lista--nao li{ font-size:15.2px; color:var(--tx-suave); border-color:rgba(28,20,36,.07); }
 .tick--nao{ background:rgba(28,20,36,.14); color:var(--tx-suave); box-shadow:none; font-size:14px; }
