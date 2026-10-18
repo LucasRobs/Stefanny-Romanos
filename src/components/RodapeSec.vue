@@ -1,48 +1,48 @@
 <script setup>
-import { rodape } from '../content.js';
+import { rodape, quem, LINKS } from '../content.js';
+const e = rodape.empresa;
+const links = rodape.links.filter(l => l.href);
 </script>
 
 <template>
   <footer class="rod">
-    <div class="wrap rod__in">
-      <div class="rod__marca">
-        <span class="rod__glifo" aria-hidden="true"></span>
-        <div>
-          <strong>{{ rodape.marca }}</strong>
-          <span>{{ rodape.autor }}</span>
-        </div>
-      </div>
-      <nav class="rod__links">
-        <a v-for="l in rodape.links" :key="l" href="#">{{ l }}</a>
+    <div class="larga">
+      <p class="rod__marca">{{ rodape.marca }}</p>
+      <p class="rod__autor">{{ rodape.autor }}<template v-if="quem.crp">, {{ quem.crp }}</template></p>
+
+      <p v-if="e.razaoSocial || e.cnpj" class="rod__emp">
+        <template v-if="e.razaoSocial">{{ e.razaoSocial }}</template>
+        <template v-if="e.razaoSocial && e.cnpj">, </template>
+        <template v-if="e.cnpj">CNPJ {{ e.cnpj }}</template>
+      </p>
+      <p v-if="e.endereco" class="rod__emp">{{ e.endereco }}</p>
+      <p v-if="e.email || LINKS.whatsapp" class="rod__emp">
+        Atendimento:
+        <a v-if="e.email" :href="'mailto:' + e.email">{{ e.email }}</a>
+        <template v-if="e.email && LINKS.whatsapp"> ou </template>
+        <a v-if="LINKS.whatsapp" :href="LINKS.whatsapp" data-cta="whatsapp-rodape" target="_blank" rel="noopener">WhatsApp</a>
+      </p>
+
+      <nav v-if="links.length" class="rod__links" aria-label="Páginas legais">
+        <a v-for="l in links" :key="l.t" :href="l.href" target="_blank" rel="noopener">{{ l.t }}</a>
       </nav>
-    </div>
-    <div class="wrap rod__base">
-      <p>{{ rodape.nota }}</p>
-      <p>{{ rodape.aviso }}</p>
+
+      <div class="rod__avisos">
+        <p v-for="a in rodape.avisos" :key="a">{{ a }}</p>
+      </div>
       <p class="rod__copy">{{ rodape.copy }}</p>
     </div>
   </footer>
 </template>
 
 <style scoped>
-.rod{ background:var(--linho); color:var(--tx-suave); border-top:1px solid var(--linha); padding-block:clamp(44px,5vw,64px) 34px; }
-.rod__in{
-  display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;
-  padding-bottom:26px; border-bottom:1px solid var(--linha);
-}
-.rod__marca{ display:flex; align-items:center; gap:12px; }
-.rod__glifo{
-  width:30px; height:30px; border-radius:50%; flex:none;
-  background:radial-gradient(circle at 34% 30%, #FBF0DA, var(--ambar) 72%);
-  box-shadow:0 0 0 1px var(--linha-ouro), 0 0 14px rgba(222,190,133,.5);
-}
-.rod__marca strong{ display:block; font-family:'Fraunces',serif; font-size:17px; color:var(--tx-forte); }
-.rod__marca span{ display:block; font-size:12.6px; color:var(--tx-suave); }
-.rod__links{ display:flex; gap:22px; flex-wrap:wrap; }
-.rod__links a{ font-size:13.4px; color:var(--tx-corpo); transition:color .3s var(--ease); }
-.rod__links a:hover{ color:var(--ambar-esc); }
-.rod__base{ padding-top:22px; display:flex; flex-direction:column; gap:8px; }
-.rod__base p{ font-size:12.4px; line-height:1.6; color:var(--tx-suave); max-width:80ch; }
-.rod__copy{ margin-top:6px; opacity:.72; }
-@media (max-width:620px){ .rod__in{ flex-direction:column; align-items:flex-start; } }
+.rod{ padding-block:48px 40px; border-top:1px solid var(--linha); font-size:14.5px; color:var(--suave); }
+.rod__marca{ font-family:var(--serif); font-size:20px; color:var(--tinta); }
+.rod__autor{ margin-top:2px; }
+.rod__emp{ margin-top:6px; }
+.rod__emp a, .rod__links a{ color:var(--texto); text-underline-offset:3px; }
+.rod__links{ margin-top:18px; display:flex; flex-wrap:wrap; gap:6px 22px; }
+.rod__links a{ display:inline-flex; align-items:center; min-height:44px; }
+.rod__avisos{ margin-top:22px; padding-top:20px; border-top:1px solid var(--linha); display:flex; flex-direction:column; gap:8px; max-width:78ch; font-size:13.5px; line-height:1.55; }
+.rod__copy{ margin-top:18px; font-size:13px; }
 </style>

@@ -1,108 +1,146 @@
 <script setup>
-import { oferta, LINKS } from '../content.js';
+import { oferta, garantia, LINKS } from '../content.js';
+import Botao from './Botao.vue';
 </script>
 
 <template>
-  <section class="sec sec--creme ofe" id="oferta">
-    <div class="ofe__aura" aria-hidden="true"></div>
-    <div class="wrap ofe__in">
-      <div class="ofe__lado rev">
-        <span class="olho">{{ oferta.olho }}</span>
-        <h2 class="t-sec">{{ oferta.titulo }}</h2>
-        <div class="ofe__fotos">
-          <figure v-for="(f, k) in oferta.fotos" :key="k" class="ofe__foto" :class="{ 'ofe__foto--vazia': !f.src }">
-            <img v-if="f.src" :src="f.src" :alt="f.alt" loading="lazy" />
-            <span v-else class="ofe__ph" aria-hidden="true">Foto da mentoria</span>
-          </figure>
-        </div>
-        <p class="ofe__fotosLeg">{{ oferta.fotosLegenda }}</p>
-      </div>
+  <section class="sec sec--nevoa" id="oferta">
+    <div class="caixa">
+      <div class="caixa__oferta">
+        <h2 class="h2 ofe__h">{{ oferta.titulo }}</h2>
 
-      <div class="ofe__caixa rev">
-        <h3 class="ofe__inclui">O que está incluído</h3>
-        <ul>
-          <li v-for="(i, k) in oferta.inclui" :key="k"><span aria-hidden="true">✓</span>{{ i }}</li>
+        <p class="ofe__rot">{{ oferta.stackTitulo }}</p>
+        <ul class="stack">
+          <li v-for="s in oferta.stack" :key="s.t">
+            <span>{{ s.t }}</span>
+            <s v-if="s.valor">{{ s.valor }}</s>
+          </li>
         </ul>
 
+        <p class="soma">
+          <span>{{ oferta.somaRotulo }}</span>
+          <s>{{ oferta.soma }}</s>
+        </p>
+
         <div class="preco">
-          <span class="preco__de">{{ oferta.de }}</span>
-          <strong class="preco__parc">{{ oferta.parcelas }}</strong>
-          <span class="preco__avista">{{ oferta.avista }}</span>
+          <p class="preco__rot">{{ oferta.hojeRotulo }}</p>
+          <p class="preco__parc">{{ oferta.parcelas }}</p>
+          <p class="preco__vista">{{ oferta.avista }}</p>
+          <p class="preco__dia">{{ oferta.porDia }}</p>
         </div>
 
-        <a class="btn btn--bloco" :href="LINKS.checkout" target="_blank" rel="noopener">
-          {{ oferta.cta }}<span class="seta" aria-hidden="true">→</span>
-        </a>
-        <a class="btn btn--fantasma btn--bloco zap" :href="LINKS.whatsapp" target="_blank" rel="noopener">
-          {{ oferta.ctaSec }}
-        </a>
-        <p class="ofe__rodape">{{ oferta.rodape }}</p>
+        <Botao :texto="oferta.cta" posicao="oferta" checkout :micro="oferta.micro" />
+
+        <ul class="selos">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>
+            {{ oferta.selos[0] }}
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z" /></svg>
+            {{ oferta.selos[1] }}
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-3 7.7-7 9-4-1.3-7-4.7-7-9V6z" /><path d="M9 12l2.2 2.2L15.5 10" /></svg>
+            {{ oferta.selos[2] }}
+          </li>
+        </ul>
+
+        <p v-if="LINKS.whatsapp" class="ofe__zap">
+          <a class="link-zap" :href="LINKS.whatsapp" data-cta="whatsapp-oferta" target="_blank" rel="noopener">{{ oferta.zap }}</a>
+        </p>
+      </div>
+
+      <div class="caixa__garantia" id="garantia">
+        <div class="selo" aria-hidden="true">
+          <span class="selo__n">{{ garantia.dias }}</span>
+          <span class="selo__t">dias</span>
+        </div>
+        <div>
+          <h3 class="h3">{{ garantia.titulo }}</h3>
+          <p class="gar__texto">{{ garantia.texto }}</p>
+          <p class="gar__como">{{ garantia.como }}</p>
+          <p class="gar__ass">{{ garantia.assinatura }}</p>
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.ofe{ overflow:hidden; isolation:isolate; }
-.ofe__aura{
-  position:absolute; inset:0; z-index:-1;
-  background:radial-gradient(80% 70% at 20% 30%, rgba(222,190,133,.28), transparent 62%);
-}
-.ofe__in{ display:grid; grid-template-columns:1fr .9fr; gap:clamp(30px,5vw,68px); align-items:center; }
-.ofe__lado{ display:flex; flex-direction:column; gap:16px; }
-.ofe__lado .t-sec{ max-width:17ch; text-wrap:balance; }
-.ofe__fotos{
-  margin:12px 0 0; display:grid; gap:12px;
-  grid-template-columns:repeat(2,1fr);
-}
-.ofe__foto{
-  margin:0; border-radius:var(--r-lg); overflow:hidden; aspect-ratio:4/3;
-  box-shadow:var(--sombra-md); border:1px solid var(--linha);
-}
-.ofe__foto:first-child{ grid-column:1/-1; aspect-ratio:16/9; }
-.ofe__foto img{ width:100%; height:100%; object-fit:cover; display:block; }
-.ofe__foto--vazia{
-  display:grid; place-items:center; box-shadow:none;
-  border:1px dashed var(--ambar);
-  background:rgba(255,255,255,.6);
-}
-.ofe__ph{
-  font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
-  color:var(--ambar-esc); opacity:.85; text-align:center; padding:0 12px;
-}
-.ofe__fotosLeg{ margin-top:10px; font-size:12.8px; color:var(--tx-suave); }
-.ofe__caixa{
-  padding:clamp(26px,3.2vw,40px); border-radius:var(--r-xl);
+#oferta{ scroll-margin-top:12px; }
+.caixa{
+  max-width:600px;
+  margin-inline:max(14px, calc((100% - 600px) / 2));
   background:var(--papel);
-  border:1px solid var(--linha-ouro);
-  box-shadow:var(--sombra-lg);
+  border:1px solid var(--linha);
+  border-top:4px solid var(--petroleo);
+  border-radius:var(--r);
+  box-shadow:0 30px 60px -40px rgba(21,32,43,.4);
 }
-.ofe__inclui{ font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--ambar-esc); font-family:'Inter',sans-serif; font-weight:600; }
-.ofe__caixa ul{ list-style:none; margin:18px 0 0; padding:0; display:flex; flex-direction:column; gap:12px; }
-.ofe__caixa li{
-  display:grid; grid-template-columns:auto 1fr; gap:11px; align-items:start;
-  font-size:15.4px; line-height:1.55; color:var(--tx-corpo);
+.caixa__oferta{ padding:clamp(24px, 5vw, 44px); }
+.ofe__h{ font-size:clamp(27px, 3.6vw, 36px); }
+.ofe__rot{ margin-top:26px; font-size:14.5px; font-weight:700; color:var(--petroleo); }
+.stack{ margin-top:10px; }
+.stack li{
+  display:flex; justify-content:space-between; gap:16px;
+  padding:11px 0 11px 28px; position:relative;
+  border-bottom:1px solid var(--linha); font-size:16.5px; color:var(--tinta);
 }
-.ofe__caixa li span{
-  width:20px; height:20px; border-radius:50%; display:grid; place-items:center; margin-top:2px;
-  font-size:11px; font-weight:700; color:#3B2E14;
-  background:linear-gradient(140deg,var(--ambar-claro),var(--ambar));
+.stack li::before{
+  content:''; position:absolute; left:0; top:14px; width:18px; height:18px; border-radius:50%;
+  background:var(--petroleo-claro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.4l3 3 6-6.6' fill='none' stroke='%231C6A72' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;
 }
-.preco{
-  margin:26px 0 22px; padding:22px 0; text-align:center;
-  border-top:1px solid var(--linha); border-bottom:1px solid var(--linha);
-  display:flex; flex-direction:column; gap:5px;
+.stack s{ color:var(--suave); white-space:nowrap; }
+.soma{
+  display:flex; justify-content:space-between; gap:16px; margin-top:14px;
+  font-size:16px; color:var(--suave);
 }
-.preco__de{ font-size:14px; color:var(--tx-suave); text-decoration:line-through; }
+.soma s{ font-weight:700; }
+
+.preco{ margin-top:24px; text-align:center; }
+.preco__rot{ font-size:15px; color:var(--suave); }
 .preco__parc{
-  font-family:'Fraunces',serif; font-size:clamp(34px,4.6vw,48px); line-height:1.05; color:var(--tx-forte);
+  margin-top:4px;
+  font-family:var(--serif); font-weight:500; color:var(--tinta);
+  font-size:clamp(42px, 8vw, 54px); line-height:1.05; letter-spacing:-.02em;
 }
-.preco__avista{ font-size:15px; color:var(--ambar-esc); font-weight:600; }
-.zap{ margin-top:12px; }
-.ofe__rodape{ margin-top:16px; text-align:center; font-size:12.8px; color:var(--tx-suave); }
-@media (max-width:900px){
-  .ofe__in{ grid-template-columns:1fr; }
-  .ofe__lado .t-sec{ max-width:100%; }
-  .ofe__fotos{ max-width:520px; width:100%; }
+.preco__vista{ margin-top:6px; font-size:17px; font-weight:700; color:var(--tinta); }
+.preco__dia{ margin-top:8px; font-size:15.5px; color:var(--petroleo); }
+
+.caixa__oferta :deep(.acao){ margin-top:24px; text-align:center; }
+.caixa__oferta :deep(.btn){ width:100%; min-width:0; }
+.caixa__oferta :deep(.acao__micro){ margin-inline:auto; }
+
+.selos{
+  margin-top:20px; padding-top:18px; border-top:1px solid var(--linha);
+  display:flex; flex-wrap:wrap; justify-content:center; gap:10px 20px;
+  font-size:14px; color:var(--texto);
+}
+.selos li{ display:inline-flex; align-items:center; gap:7px; }
+.selos svg{ width:18px; height:18px; fill:none; stroke:var(--petroleo); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.ofe__zap{ margin-top:12px; text-align:center; }
+
+.caixa__garantia{
+  padding:clamp(24px, 5vw, 40px) clamp(24px, 5vw, 44px);
+  border-top:1px dashed var(--linha);
+  background:var(--nevoa);
+  border-radius:0 0 var(--r) var(--r);
+  display:grid; grid-template-columns:72px 1fr; gap:18px; align-items:start;
+}
+.selo{
+  width:72px; height:72px; border-radius:50%;
+  border:2px solid var(--petroleo);
+  box-shadow:inset 0 0 0 4px var(--nevoa), inset 0 0 0 5px var(--petroleo);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  color:var(--petroleo); line-height:1;
+}
+.selo__n{ font-family:var(--serif); font-size:30px; }
+.selo__t{ font-size:12.5px; font-weight:700; margin-top:1px; }
+.gar__texto{ margin-top:10px; font-size:16.5px; }
+.gar__como{ margin-top:10px; font-size:15.5px; color:var(--suave); }
+.gar__ass{ margin-top:12px; font-family:var(--serif); font-style:italic; font-size:20px; color:var(--tinta); }
+@media (max-width:420px){
+  .caixa__garantia{ grid-template-columns:1fr; }
 }
 </style>

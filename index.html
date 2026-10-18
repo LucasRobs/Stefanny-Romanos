@@ -2,18 +2,75 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Desafio Romanos 12:2 | 28 dias pra cuidar da mente sem largar a fé</title>
+    <meta name="description" content="Você ora, lê a Palavra e mesmo assim chora sem saber por quê? 28 dias, uns 15 minutos por dia, com a psicóloga cristã Stefanny Martinez. Aulas gravadas, encontro ao vivo toda semana e comunidade." />
     <meta name="theme-color" content="#FFFFFF" />
-    <title>Desafio Romanos 12:2 | Renove a sua mente em 28 dias</title>
-    <meta name="description" content="Você ora, lê a Palavra e tem fé, e ainda chora sem saber explicar. 28 dias de cuidado emocional e fé com a psicóloga cristã Stefanny Martinez e a missionária Vandira Cardoso." />
-    <meta property="og:title" content="Desafio Romanos 12:2 | Renove a sua mente em 28 dias" />
-    <meta property="og:description" content="Paulo não disse ore mais. Ele disse renove. 28 dias, um passo por dia, na sua casa e no seu horário." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <meta property="og:site_name" content="Desafio Romanos 12:2" />
+    <meta property="og:title" content="Desafio Romanos 12:2 | 28 dias pra cuidar da mente sem largar a fé" />
+    <meta property="og:description" content="Com a psicóloga cristã Stefanny Martinez. Uns 15 minutos por dia, encontro ao vivo toda semana e uma comunidade de mulheres caminhando junto." />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- a foto da primeira tela carrega junto com a página -->
+    <link rel="preload" as="image" href="/img/stefanny-about.webp" type="image/webp" fetchpriority="high" />
+
+    <!--
+      Meta Pixel (Diretor DR, 11.6)
+      Na página: PageView, ViewContent e ClickButton em todo botão com data-cta.
+      InitiateCheckout fica só no checkout da Hotmart, nunca aqui.
+      Cole o ID do Pixel em PIXEL_ID. Vazio = nada é carregado.
+    -->
+    <script>
+      (function () {
+        var PIXEL_ID = '';
+
+        if (PIXEL_ID) {
+          !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+          n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+          n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+          t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+          document,'script','https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init', PIXEL_ID);
+          fbq('track', 'PageView');
+          fbq('track', 'ViewContent', {
+            content_name: 'Desafio Romanos 12:2',
+            content_category: 'Curso online'
+          });
+        }
+
+        document.addEventListener('click', function (e) {
+          var b = e.target.closest && e.target.closest('[data-cta]');
+          if (!b) return;
+
+          // repassa UTMs, fbclid e afins da URL da página pro link de checkout
+          if (b.hasAttribute('data-checkout') && window.location.search) {
+            try {
+              var u = new URL(b.href);
+              new URLSearchParams(window.location.search).forEach(function (v, k) {
+                if (!u.searchParams.has(k)) u.searchParams.set(k, v);
+              });
+              b.href = u.toString();
+            } catch (err) {}
+          }
+
+          if (window.fbq) {
+            fbq('trackCustom', 'ClickButton', {
+              posicao: b.getAttribute('data-cta'),
+              destino: b.hasAttribute('data-checkout') ? 'checkout' : (b.getAttribute('href') || '')
+            });
+          }
+        }, true);
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>

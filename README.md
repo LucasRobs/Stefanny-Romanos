@@ -1,110 +1,70 @@
-# Desafio Romanos 12:2 — Landing Page
+# Desafio Romanos 12:2, página de venda
 
-Landing page de oferta em **Vue 3 + Vite**, CSS puro com tokens em `:root`, sem framework de UI
-e sem dependência de runtime além do Vue.
+Página de venda direta para público frio, construída pelo **Diretor de Páginas DR**: modelo B (carta de mecanismo), variante regulada, porque o tema é saúde emocional e fé. O diagnóstico, a crença única e as headlines finalistas estão em `BRIEFING.md`.
+
+Vue 3 + Vite, CSS puro, HTML pré-renderizado no build (o texto aparece antes do JavaScript carregar).
 
 ## Rodar
 
 ```bash
 npm install
 npm run dev      # desenvolvimento
-npm run build    # gera /dist
+npm run build    # gera /dist já pré-renderizado
 npm run preview  # confere o build
 ```
 
 ## Onde mexer
 
-- **`src/content.js`** concentra 100% da copy, os links de checkout e WhatsApp. Trocar
-  texto da página é editar só esse arquivo.
-- **`src/styles/tokens.css`** tem a identidade visual inteira: paleta, tipografia, botões,
-  cards, sombras, ritmo vertical e a animação de revelação no scroll.
-- **`src/components/`** tem uma seção por arquivo, na mesma ordem em que aparecem no `App.vue`.
+- **`src/content.js`**: 100% da copy, o link do checkout e o WhatsApp. Trocar texto é editar só esse arquivo. Campo vazio (`''`) não aparece na página.
+- **`index.html`**: título, descrição, imagem de compartilhamento e o **Pixel**.
+- **`src/styles/tokens.css`**: cores, fontes, botão e estrutura.
+- **`src/components/`**: um bloco do diretor por arquivo, na ordem do `App.vue` (B1 a B21 anotados lá).
+
+## Ordem da página
+
+| Bloco | Componente |
+| --- | --- |
+| B1 a B6: público, headline, sub, foto, entrega, botão, prova rápida | `HeroSec.vue` |
+| B8: cenas | `CenasSec.vue` |
+| B9: virada | `ViradaSec.vue` |
+| B19: quem conduz (cedo, a autoridade dela é parte da compra) | `QuemSec.vue` |
+| B10: mecanismo, um dia do desafio, trilha dos 28 dias, como funciona | `MecanismoSec.vue` |
+| B7: plataforma por dentro (e prints do Meet, quando tiver) | `DemoSec.vue` |
+| B11: o que vem | `PorDentroSec.vue` |
+| B12: o que muda | `TransformacaoSec.vue` |
+| B13: pra quem é e pra quem não é | `PublicoSec.vue` |
+| B14: bônus Vandira | `BonusSec.vue` |
+| B15: relatos | `ProvaSec.vue` |
+| B16 e B17: oferta e garantia colada | `OfertaSec.vue` |
+| B18: "talvez você esteja pensando" e FAQ | `FaqSec.vue` |
+| B20: fechamento | `FechamentoSec.vue` |
+| B21: rodapé legal | `RodapeSec.vue` |
+
+## Botões e Pixel
+
+- Botões do meio rolam até a oferta. Só o botão da oferta e o do fechamento vão pro checkout.
+- Todo botão tem `data-cta` com a posição (`hero`, `mecanismo`, `demonstracao`, `bonus`, `prova`, `oferta`, `final`, `barra`).
+- No `index.html`, cole o ID em `PIXEL_ID`. A página dispara **PageView**, **ViewContent** e **ClickButton** (com `posicao`). **InitiateCheckout fica só no checkout da Hotmart.**
+- UTMs, `fbclid` e qualquer parâmetro da URL são repassados pro link do checkout no clique.
+- A barra fixa de baixo aparece depois da primeira tela e some quando a oferta está na tela.
 
 ## Imagens
 
-Ficam em `public/img/` e são referenciadas por caminho absoluto (`/img/arquivo.webp`).
+Ficam em `public/img/`. Os prints dos encontros no Meet entram em `demo.meet` no `content.js` (ex.: `/img/meet-1.webp`); enquanto o `src` estiver vazio, nada aparece.
 
-| Arquivo | Onde aparece | Proporção sugerida |
-| --- | --- | --- |
-| `stefanny-about.webp` | seção Quem conduz | 2:3 vertical |
-| `plataforma-screenshot.webp` | Por dentro, primeiro card | 2:3 vertical |
-| `stefanny-gravacao.webp` | Por dentro, segundo card | 2:3 vertical |
-| `material-pdf.webp` | Por dentro, terceiro card | 2:3 vertical |
-| `vandira.webp` | bônus da missionária | 2:3 vertical |
-
-Faltam duas famílias de imagem, e as duas já têm moldura tracejada reservada na página:
-
-| Onde | Campo em `content.js` | Sugestão de arquivo | Proporção |
-| --- | --- | --- | --- |
-| Aulas coletivas no Meet | `meet.fotos[].src` | `/img/meet-1.webp` … `meet-4.webp` | 16:10 |
-| Caixa de oferta | `oferta.fotos[].src` | `/img/mentoria-1.webp` … | 16:9 e 4:3 |
-
-Enquanto `src` estiver vazio (`''`), a página mostra a moldura tracejada no lugar. Basta
-salvar o arquivo em `public/img/` e preencher o caminho.
-
-A prova social continua sendo **texto**, não print: veja a nota abaixo.
-
-## Prova social
-
-Os relatos ficam em `prova.depoimentos`, dentro de `src/content.js`, como texto editado e
-com a identificação preservada (só a inicial de quem escreveu).
-
-Print de conversa de WhatsApp não entra como imagem na página. Os prints originais trazem
-nome completo de participantes, foto de grupo com pessoas identificáveis e relato de conteúdo
-clínico. Além do risco de expor dado de terceiro, o Código de Ética Profissional do Psicólogo
-restringe o uso de depoimento de cliente em divulgação. Quem cuida da conformidade da
-Stefanny precisa validar antes de qualquer publicação de relato, mesmo em texto.
+`public/og.jpg` é a imagem de compartilhamento (1200x630). Na Vercel a URL absoluta sai sozinha do domínio de produção; pra forçar outro domínio, crie a variável `SITE_URL`.
 
 ## Identidade visual
 
-- **Paleta**: clara do começo ao fim, sem nenhum bloco escuro. Branco (`#FFFFFF`), creme
-  (`#FBF5EC`), linho (`#F7F0E4`) e areia (`#F1E7D7`) fazem o ritmo; o dourado pastel
-  (`#DEBE85`, com `#A9863F` para texto e detalhe) é o acento único; o texto é marrom
-  quente (`#33291D`, `#574B3D`, `#857866`), nunca preto.
-- **Classes de fundo**: `.sec--linho` (creme), `.sec--areia` (linho) e `.sec--creme`
-  (gradiente dourado bem lavado). A antiga `.sec--noite` não existe mais.
-- **Tipografia**: Fraunces nos títulos, Inter no corpo.
-- **Ritmo**: alternância branco/creme a cada bloco, respiro vertical em `clamp(64px, 8.5vw, 132px)`.
+- Fundo branco (`#FFFFFF`) alternando com névoa (`#F3F6F7`). Texto em tinta (`#15202B` e `#3B4753`).
+- Petróleo (`#1C6A72`) é o acento de informação: rótulos, ícones, trilha dos 28 dias.
+- Rosa (`#C2305E`) é exclusivo do botão de compra.
+- Newsreader nos títulos, Figtree no corpo, servidas do próprio site (sem Google Fonts).
 
-## Detalhes que têm código próprio
+## Antes de subir anúncio
 
-- **`HeroSec.vue`** escreve a linha `hero.headlineEscrita` letra por letra e só depois desenha
-  o risco dourado embaixo (SVG com `stroke-dashoffset`). Quem tem `prefers-reduced-motion`
-  ativado recebe a frase pronta, sem animação, e leitores de tela recebem o texto inteiro.
-- **`BarraCta.vue`** é a barra de CTA. Ela não fica no topo: aparece colada embaixo depois da
-  primeira rolagem (65% da altura da janela) e acompanha a página até o fim. Enquanto está
-  visível, o `body` ganha a classe `tem-barra`, que reserva `--barra-h` de espaço no rodapé.
-- **`MeetSec.vue`** é a seção das aulas coletivas ao vivo, com as molduras dos prints do Meet.
+Faltam os dados do rodapé legal em `content.js` (razão social, CNPJ, e-mail, links de termos, privacidade e reembolso), o CRP da Stefanny, o WhatsApp de suporte e o ID do Pixel. Depois disso: PageSpeed Insights, compra de teste e reembolso de teste.
 
 ## Deploy
 
-`vercel.json` já está configurado para SPA. Build command `npm run build`, output `dist`.
-
-## Importar na Vercel
-
-O projeto já vem com `vercel.json`, `.nvmrc` e um commit inicial no Git.
-
-**Pelo painel da Vercel (recomendado):**
-
-1. Crie um repositório vazio no GitHub.
-2. Dentro desta pasta, rode:
-   ```bash
-   git remote add origin git@github.com:SEU-USUARIO/SEU-REPO.git
-   git branch -M main
-   git push -u origin main
-   ```
-3. Na Vercel, clique em **Add New > Project**, escolha o repositório e confirme.
-   O framework é detectado como Vite, o build é `npm run build` e a saída é `dist`.
-
-**Pelo CLI, sem GitHub:**
-
-```bash
-npm i -g vercel
-cd Stefanny-Romanos
-vercel          # cria o projeto e sobe um preview
-vercel --prod   # publica em produção
-```
-
-Nenhuma variável de ambiente é necessária.
-# Stefanny-Romanos
-# Stefanny-Romanos
+`vercel.json` já está pronto. Build `npm run build`, saída `dist`. Nenhuma variável de ambiente é obrigatória.
